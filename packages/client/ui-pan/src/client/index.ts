@@ -127,11 +127,10 @@ export function apply(ctx: ClientContext, config: PanConfig): void {
     }
   }
   ctx.effect(() => {
-    let stopped = false
-    const tick = (): void => { if (!stopped) void refresh() }
+    const tick = (): void => { void refresh() }
     tick()
     const timer = setInterval(tick, config.pollIntervalMs)
-    return () => { stopped = true; clearInterval(timer) }
+    return () => { clearInterval(timer) }
   }, 'ui-pan: polling')
   const t = ctx.locale.bind(NS)
   ctx.slots.inject('main', () => ctx.slots.register({
