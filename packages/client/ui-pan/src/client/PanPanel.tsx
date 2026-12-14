@@ -6,7 +6,7 @@
  * and callbacks; this component owns only selection and draft state.
  */
 import { useState, type ReactNode } from 'react'
-import type { HostObservable, InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
+import type { HostObservable, InjectFace, PropsRuntime, TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
 import type { NS } from './locales.ts'
 import css from './PanPanel.module.css'
@@ -114,7 +114,7 @@ export interface PanInjected {
 }
 
 /** Main-slot PAN panel props from the five derived shares. */
-export type PanPanelProps = PropsRuntime<'main'> & InjectFace<PanInjected> & PropsLocale<typeof NS>
+export type PanPanelProps = PropsRuntime<'main'> & InjectFace<PanInjected> & { readonly t: TranslateNS<typeof NS> }
 
 /**
  * Renders the selected agent's topology tree, memory counts, and inquiries,

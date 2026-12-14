@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
+import { allowAllAccess, contextMenuHook, makeTranslate, responsiveHooks, themeHooks } from '@deepseek-ai/dsh-client-test-runtime'
+import type { SessionListState } from '@deepseek-ai/dsh-api-session-controller/client'
+import type { WorkspaceSnapshot } from '@deepseek-ai/dsh-api-workspace-controller/client'
 import { PanPanel, type PanPanelProps, type PanSnapshot } from '../src/client/PanPanel.tsx'
 import { zh } from '../src/client/locales.ts'
 
@@ -26,14 +28,32 @@ const snapshot: PanSnapshot = {
   ],
 }
 
+const sessions: SessionListState = { ids: [], byId: {}, phase: 'ready', projectionsBySession: {} }
+const workspaces: WorkspaceSnapshot = { items: [], archivedSessionIds: [], pinnedSessionIds: [], state: 'idle', phase: 'ready', error: null }
+
+/**
+ * Build full panel props with inert standard seats.
+ * @param sendChat - chat intake stub.
+ * @returns props for one render.
+ */
 function makeProps(sendChat: PanPanelProps['sendChat']): PanPanelProps {
   return {
-    usePan: (select: (state: PanSnapshot) => PanSnapshot) => select(snapshot),
-    t: makeTranslate(zh),
+    usePan: (select) => select(snapshot),
+    useSessions: (select) => select(sessions),
+    useWorkspaces: (select) => select(workspaces),
+    usePanelInfo: (select) => select({ activePanelId: null }),
+    useSessionStatus: (select) => select(new Map()),
+    useSessionRetainInfo: () => undefined,
+    useResource: () => { throw new Error('The PAN panel does not load document resources') },
+    ...allowAllAccess,
+    useContextMenu: contextMenuHook(),
+    ...responsiveHooks(),
+    ...themeHooks(),
+    t: makeTranslate(zh) as PanPanelProps['t'],
     agents: snapshot.agents.map(({ id, label, baseUrl }) => ({ id, label, baseUrl })),
-    refresh: vi.fn(async () => undefined),
+    refresh: vi.fn(async () => {}),
     sendChat,
-  } as PanPanelProps
+  }
 }
 
 describe('PanPanel', () => {
