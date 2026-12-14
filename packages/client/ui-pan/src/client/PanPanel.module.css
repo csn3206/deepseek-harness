@@ -1,0 +1,154 @@
+.panel {
+  height: 100%;
+  overflow: auto;
+  padding: 16px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.refreshBtn,
+.sendBtn {
+  border: 0.5px solid var(--dsw-alias-border-l1);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.agentRow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.agentBtn,
+.agentBtnActive {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0.5px solid var(--dsw-alias-border-l1);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  padding: 3px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.agentBtnActive {
+  border-color: var(--dsw-alias-label-secondary);
+  font-weight: 600;
+}
+
+.dotOnline,
+.dotOffline {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dsw-alias-label-tertiary);
+}
+
+.dotOnline {
+  background: var(--dsw-alias-state-success-primary);
+}
+
+.sectionTitle {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.workspace {
+  margin-bottom: 10px;
+}
+
+.workspaceTitle {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.topic {
+  margin: 0 0 6px 10px;
+  padding-left: 8px;
+  border-left: 2px solid var(--dsw-alias-border-l1);
+}
+
+.topicTitle {
+  font-size: 12px;
+}
+
+.meta {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.session {
+  margin-left: 10px;
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.memoryGrid {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.inquiryList {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12px;
+}
+
+.inquiryItem {
+  margin-bottom: 3px;
+}
+
+.notice {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.composer {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0.5px solid var(--dsw-alias-border-l1);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  padding: 6px 8px;
+  font-size: 13px;
+}

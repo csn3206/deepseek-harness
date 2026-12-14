@@ -455,6 +455,8 @@
       "@deepseek-ai/dsh-client-ui-jobs/client": ["./packages/client/ui-jobs/src/client/index.ts"],
       "@deepseek-ai/dsh-client-ui-schedule": ["./packages/client/ui-schedule/src"],
       "@deepseek-ai/dsh-client-ui-schedule/client": ["./packages/client/ui-schedule/src/client/index.ts"],
+      "@deepseek-ai/dsh-client-ui-pan": ["./packages/client/ui-pan/src"],
+      "@deepseek-ai/dsh-client-ui-pan/client": ["./packages/client/ui-pan/src/client/index.ts"],
       "@deepseek-ai/dsh-client-ui-session-panel": ["./packages/client/ui-session-panel/src"],
       "@deepseek-ai/dsh-client-ui-session-panel/client": ["./packages/client/ui-session-panel/src/client/index.ts"],
       "@deepseek-ai/dsh-client-ui-plan": ["./packages/client/ui-plan/src"],

@@ -520,6 +520,11 @@
     - id: ui-schedule
       name: '@deepseek-ai/dsh-client-ui-schedule'
 
+    # PAN panel: external Personal Agent Network backends (topology, dual
+    # memory, half-duplex inquiries) over their HTTP APIs.
+    - id: ui-pan
+      name: '@deepseek-ai/dsh-client-ui-pan'
+
     # Session panel: the header toggle and the floating panel over the main
     # Conversation body, with the Environment section other plugins extend.
     - id: ui-session-panel
